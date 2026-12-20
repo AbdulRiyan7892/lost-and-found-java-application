@@ -92,6 +92,28 @@ export JWT_SECRET=your_strong_base64_secret
 cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
+## Deploy on Render (Backend) & Vercel (Frontend)
+
+This repository includes ready-to-use deployment configs:
+- **Render:** [`render.yaml`](render.yaml) + [`backend/Dockerfile`](backend/Dockerfile)
+- **Vercel:** [`frontend/vercel.json`](frontend/vercel.json) + [`frontend/.env.example`](frontend/.env.example)
+
+### 1. Deploy Backend on Render
+1. Open [Render Dashboard](https://dashboard.render.com) → **New** → **Blueprint** (or **Web Service**).
+2. Connect `AbdulRiyan7892/lost-and-found-java-application`.
+3. Render automatically reads `render.yaml` and builds `backend/Dockerfile` (`lost-and-found-java-backend`, free plan, health check `/api/health`).
+4. Copy the live backend URL (e.g. `https://lost-and-found-java-backend.onrender.com`).
+
+> **Note:** On Render's free tier, local disk storage (H2 database + new user-uploaded photos) resets on redeploy/restart; seeded campus items and sample photos are automatically restored on boot. For permanent data persistence, add a Render PostgreSQL database and set `SPRING_PROFILES_ACTIVE=postgres`, `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
+
+### 2. Deploy Frontend on Vercel
+1. Open [Vercel](https://vercel.com/new) and import `AbdulRiyan7892/lost-and-found-java-application`.
+2. Set **Root Directory** to `frontend`.
+3. Framework preset is automatically detected as **Vite** (`npm run build`, output `dist`).
+4. Add environment variable:
+   - `VITE_API_URL` = your Render backend URL (no trailing slash, e.g. `https://lost-and-found-java-backend.onrender.com`)
+5. Click **Deploy**. CORS is already configured via `https://*.vercel.app` patterns in `render.yaml`, and `frontend/vercel.json` handles React Router SPA refreshes.
+
 ## Project Structure
 
 ```text
