@@ -1,0 +1,21 @@
+# Java / Maven
+backend/target/
+backend/data/
+*.class
+*.log
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# User-uploaded runtime images (keep seeded sample assets)
+backend/uploads/*
+!backend/uploads/sample-*.jpg
